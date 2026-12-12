@@ -10,6 +10,9 @@ class Bike:
 
     def accelerate(self,amount):
         self.speed = self.speed + amount
+
+    def brake(self, amount):
+        self.speed = self.speed - amount
         
 class ElectricBike(Bike):
     def __init__(self, bike_name, sound, battery):
@@ -43,6 +46,7 @@ except ValueError as e:
 print("Ride continues")
 motorbike.bike_name = "pulsar NS200"
 motorbike.honk()
-
+ebike.honk()
     
-
+ebike.brake(30)
+print(ebike.speed)
