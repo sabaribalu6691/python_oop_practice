@@ -14,3 +14,9 @@ def test_low_battery_raises_error():
     ebike = ElectricBike("ather","zooop",5)
     with pytest.raises(ValueError):
         ebike.accelerate(10)
+
+def test_braking_more_than_actual_speed():
+    bike = Bike("splendor", "putput")
+    bike.speed = 10 
+    bike.brake(50)
+    assert bike.speed == 0

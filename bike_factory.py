@@ -12,7 +12,10 @@ class Bike:
         self.speed = self.speed + amount
 
     def brake(self, amount):
-        self.speed = self.speed - amount
+        if amount > self.speed:
+            self.speed = 0
+        else:
+            self.speed = self.speed - amount
         
 class ElectricBike(Bike):
     def __init__(self, bike_name, sound, battery):
